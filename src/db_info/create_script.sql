@@ -1,0 +1,11 @@
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+CREATE TABLE IF NOT EXISTS refrigerantes(
+	id_refri UUID PRIMARY KEY UNIQUE NOT NULL DEFAULT uuid_generate_v4(),
+	nome VARCHAR(100) NOT NULL,
+	marca VARCHAR(80) NOT NULL,
+	sabor VARCHAR(60) NOT NULL,
+	volume_ml INTEGER NOT NULL,
+	preco NUMERIC(10, 2) NOT NULL,
+	quantidade_estoque INTEGER NOT NULL
+);
