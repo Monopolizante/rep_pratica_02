@@ -1,14 +1,8 @@
 import { Query } from "pg"
 import { pool } from "../connection/connection"
+import { Request, response } from "express"
+import { createRefris } from "../types/interface"
 
-interface createRefris {
-    nome: string,
-    marca: string,
-    sabor: string,
-    volume_ml: Float16Array, 
-    preco: Float16Array, 
-    quantidade_estoque: Int16Array    
-}
 
 class RefriRepositories {
     async getAll(){
@@ -27,6 +21,25 @@ class RefriRepositories {
             const status = "Erro"
             console.log("Dados Inválidos")
             return status
+        }
+    }
+    async getById(idRefri: string|string[]){
+        try {
+            const response = await pool.query("SELECT * FROM refrigerantes WHERE id_refri = ($1)", [idRefri])
+            return response.rows            
+        } catch (error) {
+            const response = "Id não encontrado"
+            console.log(error)
+            return response
+        }
+    }
+    async delete(idRefri: string|string[]){
+        try {
+            const response = await pool.query("DELETE FROM refrigerantes WHERE id_refri = ($1)", [idRefri])
+            return response        
+        } catch (error) {
+            console.log(error)
+            return error
         }
     }
 }

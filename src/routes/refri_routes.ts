@@ -4,5 +4,7 @@ import { refriController } from "../controllers/refri_controller";
 
 export const refriRouter = Router()
 
-refriRouter.post("/refris/cadastro", refriController.create)
-refriRouter.get("/refris", refriController.getAll)
+refriRouter.post("/", refriController.create)
+refriRouter.get("/", refriController.getAll)
+refriRouter.get("/:id", refriController.getById)
+refriRouter.delete("/:id", refriController.delete)
